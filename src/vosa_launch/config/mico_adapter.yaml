@@ -1,0 +1,24 @@
+# ──────────────────────────────────────────────────────────────────────
+# Mico Adapter Parameters
+# ──────────────────────────────────────────────────────────────────────
+# Robot-specific settings for the Kinova Mico m1n6s200.
+# Bridge chain: /mico/cmd_twist → jazzy_gateway → foxy → noetic → kinova_driver
+
+vosa_mico_command:
+  ros__parameters:
+    max_linear_vel: 0.30        # m/s — safety limit
+    max_angular_vel: 1.0        # rad/s — safety limit
+    watchdog_timeout: 0.2       # seconds — zero if no command
+    publish_rate: 100.0         # Hz — match rp_pro bridge rate
+    input_topic: '/vosa/cmd_vel'
+    output_topic: '/mico/cmd_twist'
+    require_enable: false
+    enable_topic: '/vosa/enable'
+    smooth_factor: 0.5          # low-pass filter coefficient
+
+vosa_gripper_controller:
+  ros__parameters:
+    input_topic: '/vosa/gripper_cmd'
+    output_topic: '/mico/gripper_cmd'
+    close_value: 0.65
+    open_value: 0.0

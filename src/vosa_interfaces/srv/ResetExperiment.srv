@@ -1,0 +1,11 @@
+# Reset the experiment state and start a new trial
+# ---
+string task_name        # Optional: task name
+string treatment        # Required: treatment/condition code (no_sa/sa/vosa)
+string participant_id   # Participant ID string (e.g. "P01")
+int32 user_id           # Numeric user ID (alternative to participant_id)
+---
+bool success
+string message
+string trial_directory  # Path to the created trial directory
+int32 trial_number      # Current trial number after reset

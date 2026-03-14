@@ -1,0 +1,78 @@
+# ============================================================
+# VOSA Core Parameters
+# ============================================================
+# Mirrors pick_and_place_vision.py defaults from the official VOSA repo.
+# Usage:
+#   ros2 launch vosa_launch vosa_full.launch.py
+#   ros2 launch vosa_launch vosa_full.launch.py params_file:=<path>
+
+# ---- Intent estimation (from VOSA paper) ----
+vosa_intent_estimator:
+  ros__parameters:
+    # Confidence weights  (w1*dot + w2*exp)
+    w1: 0.3
+    w2: 0.7
+    # Alpha mapping
+    confidence_low: 0.4
+    confidence_high: 0.7
+    alpha_min: 0.0
+    alpha_max: 0.8
+    # Smoothing
+    ema_alpha: 0.3
+    # Joystick axis mapping (Xbox-style)
+    joy_axis_x: 0     # left stick horizontal
+    joy_axis_y: 1     # left stick vertical
+    joy_axis_z: 3     # right stick horizontal
+    # TF
+    ee_frame: 'm1n6s200_end_effector'
+    base_frame: 'root'
+    # Publishing
+    publish_markers: true
+    publish_rate: 30.0
+
+# ---- Arbitration / blending ----
+vosa_arbitration:
+  ros__parameters:
+    rate: 50.0
+    joy_axis_z: 3     # right stick horizontal (match intent estimator)
+    linear_scale: 0.10       # m/s per unit joystick
+    angular_scale: 0.40      # rad/s per unit joystick
+    max_linear_vel: 0.30
+    max_angular_vel: 1.0
+    deadzone: 0.08
+    approach_speed: 0.08     # m/s towards inferred goal
+    approach_slowdown_dist: 0.10
+
+# ---- Candidate extractor (perception bridge) ----
+vosa_candidate_extractor:
+  ros__parameters:
+    centroid_topic: '/object_centroids'
+    labels_topic: '/object_list'
+    candidate_frame: 'root'
+    marker_lifetime: 0.5
+    publish_markers: true
+
+# ---- Mico adapter ----
+vosa_mico_command:
+  ros__parameters:
+    max_linear_vel: 0.30
+    max_angular_vel: 1.0
+    watchdog_timeout: 0.2
+    publish_rate: 100.0
+    input_topic: '/vosa/cmd_vel'
+    output_topic: '/mico/cmd_twist'
+    require_enable: false
+    smooth_factor: 0.5
+
+vosa_gripper_controller:
+  ros__parameters:
+    input_topic: '/vosa/gripper_cmd'
+    output_topic: '/mico/gripper_cmd'
+    close_value: 0.65
+    open_value: 0.0
+
+# ---- Experiment logger ----
+vosa_experiment_logger:
+  ros__parameters:
+    output_dir: '~/vosa_experiment_data'
+    log_rate: 10.0

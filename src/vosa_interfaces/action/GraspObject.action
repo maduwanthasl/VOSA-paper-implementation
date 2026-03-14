@@ -1,0 +1,13 @@
+# Grasp a specific object candidate
+# ---
+string target_id            # ID of the object to grasp
+geometry_msgs/Point position # Target position (optional override)
+---
+bool success
+string message
+float32 total_time          # Time taken for the grasp action
+---
+# Feedback during execution
+string current_phase        # "approaching", "pre_grasp", "closing", "lifting", "done"
+float32 distance_remaining  # Distance to target
+float32 progress            # 0.0 to 1.0

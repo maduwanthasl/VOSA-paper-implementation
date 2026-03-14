@@ -1,0 +1,17 @@
+# ROS 2 / colcon generated artifacts
+build/
+install/
+log/
+
+# Python cache
+**/__pycache__/
+*.py[cod]
+
+# IDE settings
+.vscode/
+
+# Misc
+.DS_Store
+
+# Nested repository (kept separate)
+src/vosa_reference/

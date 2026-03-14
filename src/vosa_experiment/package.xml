@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>vosa_experiment</name>
+  <version>0.1.0</version>
+  <description>
+    Experiment logging and user study management for VOSA.
+    Mirrors the official VOSA user_study.py pattern: per-trial CSV/JSON logs,
+    condition management, and post-hoc analysis utilities.
+  </description>
+  <maintainer email="shevi@todo.todo">shevi</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_python</buildtool_depend>
+
+  <depend>rclpy</depend>
+  <depend>std_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>vosa_interfaces</depend>
+
+  <test_depend>ament_copyright</test_depend>
+  <test_depend>ament_pep257</test_depend>
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

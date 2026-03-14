@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>vosa_launch</name>
+  <version>0.1.0</version>
+  <description>
+    Launch files, parameter configs, and RViz settings for the VOSA
+    shared-autonomy system on Kinova Mico.
+  </description>
+  <maintainer email="shevi@todo.todo">shevi</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>vosa_perception</exec_depend>
+  <exec_depend>vosa_intent</exec_depend>
+  <exec_depend>vosa_arbitration</exec_depend>
+  <exec_depend>robot_adapter_mico</exec_depend>
+  <exec_depend>vosa_experiment</exec_depend>
+  <exec_depend>vosa_interfaces</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

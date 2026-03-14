@@ -1,0 +1,36 @@
+# ──────────────────────────────────────────────────────────────────────
+# Xbox Controller Axis/Button Mapping
+# ──────────────────────────────────────────────────────────────────────
+# Default mapping for Xbox controller via joy_node.
+# Matches rp_pro's existing joystick_control configuration.
+
+# Axes:
+#   0: Left stick  X (left/right)
+#   1: Left stick  Y (forward/back)
+#   2: Left trigger (0 to -1)
+#   3: Right stick X (left/right)
+#   4: Right stick Y (up/down)
+#   5: Right trigger (0 to -1)
+#   6: D-pad X
+#   7: D-pad Y
+
+# Buttons:
+#   0: A       4: LB       8: Xbox
+#   1: B       5: RB       9: L3
+#   2: X       6: Back    10: R3
+#   3: Y       7: Start
+
+joystick:
+  ros__parameters:
+    # Motion axes
+    axis_linear_x: 0          # Left stick X
+    axis_linear_y: 1          # Left stick Y
+    axis_linear_z: 4          # Right stick Y
+    axis_angular_z: 3         # Right stick X
+    deadzone: 0.08
+
+    # Buttons for VOSA
+    btn_enable: 5              # RB — deadman switch hold
+    btn_gripper_toggle: 0      # A — toggle gripper
+    btn_reset_trial: 7         # Start — reset experiment trial
+    btn_mode_toggle: 6         # Back — cycle condition (no_sa/sa/vosa)
